@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171322">
+<title>A Little Surprise ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --bg: #171322;
+  --pink: #e8b6ca;
+  --cream: #f7e9e8;
+  --muted: #b9a9bc;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+button { font: inherit; cursor: pointer; }
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: radial-gradient(circle at 50% 40%, #44304c, #171322 70%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  transition: opacity 1s, visibility 1s;
+}
+
+#intro.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.moon { font-size: 55px; margin-bottom: 22px; }
+
+#intro h1 {
+  font: 500 clamp(35px, 9vw, 55px) 'Playfair Display', serif;
+  color: var(--pink);
+  margin-bottom: 14px;
+}
+
+#intro p { color: var(--muted); line-height: 1.8; }
+
+.main-btn {
+  border: 1px solid var(--pink);
+  color: var(--cream);
+  background: transparent;
+  padding: 13px 25px;
+  border-radius: 30px;
+  margin-top: 30px;
+  transition: .3s;
+}
+
+.main-btn:active { background: #65465e; }
+
+section {
+  padding: 85px 22px;
+  max-width: 750px;
+  margin: auto;
+  text-align: center;
+}
+
+.hero {
+  min-height: 95vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(ellipse at 50% 35%, #443047, var(--bg) 72%);
+}
+
+.eyebrow {
+  color: var(--pink);
+  letter-spacing: 4px;
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+h2 {
+  font: 500 clamp(36px, 9vw, 57px) 'Playfair Display', serif;
+  line-height: 1.2;
+}
+
+.hero h2 { color: var(--cream); }
+
+.hero h2 span {
+  color: var(--pink);
+  font-style: italic;
+}
+
+.subtext {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 320px;
+  margin-top: 22px;
+}
+
+.scroll {
+  color: var(--pink);
+  font-size: 12px;
+  margin-top: 70px;
+  letter-spacing: 2px;
+}
+
+.card {
+  background: linear-gradient(145deg, #30243a, #211b2c);
+  border: 1px solid #514054;
+  border-radius: 18px;
+  padding: 30px 24px;
+  margin-top: 35px;
+  text-align: left;
+  box-shadow: 0 15px 50px #09071055;
+}
+
+.card p {
+  color: #dfd0dc;
+  font-size: 14px;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.signature {
+  font: italic 22px 'Playfair Display', serif;
+  color: var(--pink);
+  margin-top: 25px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-top: 35px;
+}
+
+.photo {
+  min-height: 170px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #67475d, #30243d);
+  border: 1px solid #795b70;
+  overflow: hidden;
+  position: relative;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
+.photo.wide { grid-column: span 2; }
+
+.caption {
+  color: var(--pink);
+  font: italic 17px 'Playfair Display', serif;
+  margin-top: 12px;
+}
+
+.note {
+  border: 1px solid #674d66;
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 30px;
+  background: #292034;
+}
+
+#secret {
+  display: none;
+  color: var(--pink);
+  font: italic 20px 'Playfair Display', serif;
+  line-height: 1.8;
+  margin-top: 25px;
+}
+
+#secret.show { display: block; animation: appear 1s; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+  padding: 50px 20px;
+  text-align: center;
+  color: #9f8da4;
+  font-size: 12px;
+}
+
+.music {
+  position: fixed;
+  bottom: 20px;
+  right: 18px;
+  z-index: 5;
+  border: 1px solid #85677f;
+  background: #30243a;
+  color: var(--cream);
+  border-radius: 50px;
+  padding: 12px 16px;
+  font-size: 12px;
+}
+
+.heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2;
+  animation: float 5s linear forwards;
+}
+
+@keyframes float {
+  from { transform: translateY(0) rotate(0); opacity: .8; }
+  to { transform: translateY(-100vh) rotate(50deg); opacity: 0; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .9s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 420px) {
+  section { padding: 70px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME SCREEN -->
+<div id="intro">
+  <div class="moon">🌙</div>
+  <h1>A little surprise...</h1>
+  <p>Some moments deserve a little space of their own.</p>
+  <button class="main-btn" onclick="begin()">Open your surprise ♡</button>
+</div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" onclick="toggleMusic()" id="musicBtn">
+  ♫ Music off
+</button>
+
+<!-- HOME -->
+<section class="hero">
+  <p class="eyebrow">A special little day</p>
+  <h2>Happy Birthday,<br><span>Beautiful Soul.</span></h2>
+  <p class="subtext">
+    Today deserves a little extra magic.
+    So here's a tiny corner of the internet,
+    made just to celebrate you.
+  </p>
+  <div class="scroll">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<!-- LETTER -->
+<section class="reveal">
+  <p class="eyebrow">A few words from the heart</p>
+  <h2>A little letter <span>♡</span></h2>
+
+  <div class="card">
+    <p>
+Hey,
+
+Happy Birthday!
+
+I hope this new chapter of your life brings you countless reasons to smile.
+
+I hope you discover beautiful things, achieve the dreams you carry quietly in your heart, and find happiness even in the smallest moments.
+
+Some people leave beautiful memories, and those memories deserve to be appreciated.
+
+Today, I simply wish you peace, happiness and all the good things life has to offer.
+
+Keep smiling. Keep being yourself.
+
+You deserve a beautiful year ahead.
+    </p>
+    <div class="signature">With warm wishes ♡</div>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section class="reveal">
+  <p class="eyebrow">Little moments, lasting memories</p>
+  <h2>A collection of <span>moments.</span></h2>
+  <p class="subtext">
+    Some memories don't need many words.
+  </p>
+
+  <div class="gallery">
+    <div>
+      <div class="photo">
+        <img src="photo1.jpg" alt="Memory one">
+      </div>
+      <p class="caption">A little moment ♡</p>
+    </div>
+
+    <div>
+      <div class="photo">
+        <img src="photo2.jpg" alt="Memory two">
+      </div>
+      <p class="caption">A little happiness</p>
+    </div>
+
+    <div class="wide">
+      <div class="photo wide">
+        <img src="photo3.jpg" alt="Memory three">
+      </div>
+      <p class="caption">Some things stay beautiful.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WISHES -->
+<section class="reveal">
+  <p class="eyebrow">For your new chapter</p>
+  <h2>My wishes <span>for you.</span></h2>
+
+  <div class="card">
+    <p>
+🌷 May your days be filled with genuine happiness.
+
+✨ May your dreams find their way to reality.
+
+🌙 May you always find peace within yourself.
+
+🦋 May life surprise you in the most beautiful ways.
+
+♡ And may you never run out of reasons to smile.
+    </p>
+  </div>
+</section>
+
+<!-- SECRET MESSAGE -->
+<section class="reveal">
+  <p class="eyebrow">One last little surprise</p>
+  <h2>Before you <span>go...</span></h2>
+
+  <div class="note">
+    <p style="color:var(--muted);line-height:1.8;font-size:14px">
+      There's one more little message waiting for you.
+    </p>
+
+    <button class="main-btn" onclick="showSecret()">
+      Open the little note ♡
+    </button>
+
+    <div id="secret">
+      No matter where life takes you,
+      I genuinely hope it treats you kindly.
+      <br><br>
+      Happy Birthday. 🌷
+    </div>
+  </div>
+</section>
+
+<footer>
+  Made with warmth, care and a little bit of magic ♡
+  <br><br>
+  Have a beautiful birthday.
+</footer>
+
+<script>
+function begin() {
+  document.getElementById('intro').classList.add('hide');
+  window.scrollTo(0, 0);
+  createHearts();
+}
+
+function toggleMusic() {
+  const music = document.getElementById('music');
+  const btn = document.getElementById('musicBtn');
+
+  if (music.paused) {
+    music.play().then(() => {
+      btn.innerHTML = '♫ Music on';
+    }).catch(() => {
+      btn.innerHTML = '♫ Try again';
+    });
+  } else {
+    music.pause();
+    btn.innerHTML = '♫ Music off';
+  }
+}
+
+function showSecret() {
+  document.getElementById('secret').classList.toggle('show');
+}
+
+function createHearts() {
+  for(let i = 0; i < 12; i++) {
+    setTimeout(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = ['♡','✦','♥'][Math.floor(Math.random()*3)];
+      heart.style.left = Math.random()*100 + 'vw';
+      heart.style.bottom = '0';
+      heart.style.color = '#e8b6ca';
+      heart.style.fontSize = '20px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }, i * 250);
+  }
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
